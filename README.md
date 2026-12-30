@@ -49,7 +49,10 @@ Follow these 3 parts **in exact order**. Every teammate will get the same 4-clas
 4. Select GPU runtime: **Runtime → Change runtime type → T4 GPU → Save**.
 5. Click **Runtime → Run all** and approve the Google Drive mount prompt.
 6. Verify the notebook outputs:
-   - **Section 2** downloads all 5 Zenodo `12609449` archives automatically.
+   - **Section 2** downloads and extracts all 5 Zenodo `12609449` archives automatically. You should see the exact folder counts below:
+
+   ![Colab Section 2 Dataset Extraction](docs/images/colab-dataset-extraction.png)
+
    - **Section 3** finds all **4 classes** (`Healthy`, `Turcicum_Leaf_Blight`, `Common_Rust`, `Cercospora_Leaf_Spot`) — 2,974 images before deduplication.
    - **Section 5** trains `MaizeGuard_CNN` and saves `maizeguard_cnn_best.keras` to Google Drive at:
      `MyDrive/MaizeGuard_AI/maizeguard_cnn_best.keras`
@@ -119,6 +122,20 @@ Open **http://localhost:5173/** in your browser:
    - `2. K-Means (K=2) Leaf Mask`
    - `3. Segmented Leaf ROI`
    - `4. Attention / Grad-CAM Overlay`
+
+---
+
+## Expected Live Application Output
+
+When running in **`keras-cnn`** mode, uploading a test maize leaf image produces the disease prediction, confidence score, infected leaf area %, `0–9` severity grade, qualitative yield-loss risk band, 4-panel visual evidence, recommended action, and scan history:
+
+![MaizeGuard AI Live Prediction Result](docs/images/maizeguard-live-result.jpg)
+
+In the verified run above (`maize_test_image01.webp`):
+- **Predicted Disease:** Turcicum Leaf Blight (`96.96%` confidence)
+- **Infected Leaf Area:** `3.54%` (diseased pixels inside `K=2` leaf ROI)
+- **0–9 Severity Grade:** `1 / 9` (`Mild`)
+- **Potential Yield-Loss Risk:** `LOW (1–5%)`
 
 ---
 
