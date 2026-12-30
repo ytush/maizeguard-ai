@@ -1,0 +1,18 @@
+# Python / Backend
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Trained model weights (>100 MB GitHub limit — generated via Colab notebook)
+backend/models/*.keras
+backend/models/*.h5
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
